@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: olist_tech_dbt
+    schema: bronze
+    description: "Surové dáta e-commerce platformy Olist importované z CSV súborov."
+    tables:
+      - name: customers
+        description: "Zákazníci a ich lokalita (mesto, štát)."
+      - name: sellers
+        description: "Predajcovia a ich lokalita."
+      - name: category_translation
+        description: "Preklad názvov kategórií produktov z portugalčiny do angličtiny."
+      - name: products
+        description: "Katalóg produktov vrátane kategórie, hmotnosti a rozmerov."
+      - name: orders
+        description: "Hlavičky objednávok, stavy a časové pečiatky doručenia."
+      - name: order_items
+        description: "Položky objednávok s cenou produktu a nákladmi na dopravu."
+      - name: order_payments
+        description: "Platobné transakcie a spôsob úhrady objednávok."
