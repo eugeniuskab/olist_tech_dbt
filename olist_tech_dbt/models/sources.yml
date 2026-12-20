@@ -3,7 +3,7 @@ version: 2
 sources:
   - name: bronze
     database: olist_tech_dbt
-    schema: bronze
+    schema: dbt_bronze
     description: "Surové dáta e-commerce platformy Olist importované z CSV súborov."
     tables:
       - name: customers
