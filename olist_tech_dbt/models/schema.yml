@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: "Dimenzia produktov (SCD Typ 1)."
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_customer
+    description: "Dimenzia zákazníkov (SCD Typ 1)."
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_seller
+    description: "Dimenzia predajcov (SCD Typ 1)."
+    columns:
+      - name: seller_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_payment
+    description: "Dimenzia platieb (SCD Typ 1)."
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Dátumová dimenzia (SCD Typ 0)."
+    columns:
+      - name: date_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_time
+    description: "Časová dimenzia (SCD Typ 0)."
+    columns:
+      - name: time_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_sales
+    description: "Faktová tabuľka predaja elektroniky a IT produktov."
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: time_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_id
