@@ -69,6 +69,8 @@ Samotný ELT proces pozostáva z troch po sebe nadväzujúcich krokov: `extrahov
 ```text
 olist_tech_dbt/
 ├── dbt_project.yml              # hlavný konfiguračný súbor projektu a materializácií
+├── analyses/
+│   └── analytic_queries.sql     # SQL dotazy spúšťané v pgAdmin pre vizualizácie
 ├── images/                      # exportované grafy z pgAdmin a diagramy (ERD, Star Schema, DAG)
 ├── ingestion/
 │   ├── data/                    # zdrojové CSV súbory datasetu Olist
